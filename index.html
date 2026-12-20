@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>笺页 · 小说书摘分享卡</title>
+  <!-- 在线时增强中文衬线显示，离线自动无缝回退系统内置宋体/楷体/仿宋 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">笺</span>
+        <div class="brand-text">
+          <h1>笺页</h1>
+          <span class="brand-sub">小说段落 · 实体书页分享卡</span>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btnSample" class="btn btn-ghost" type="button" title="切换不同字数示例，体验单页智能适配">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          换个示例
+        </button>
+        <button id="btnCopyImg" class="btn btn-secondary" type="button" title="复制高清图片到剪贴板">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          复制图片
+        </button>
+        <button id="btnDownload" class="btn btn-primary" type="button" title="导出超清 PNG 分享图 (Ctrl+S)">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          保存 PNG 图片
+        </button>
+      </div>
+    </header>
+
+    <!-- 主工作区 -->
+    <main class="workspace">
+      <!-- 左侧：编辑与排版控制面板 -->
+      <aside class="editor-pane" aria-label="书摘编辑与样式设置">
+        <!-- 段落原文卡片 -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <label for="inputExcerpt" class="panel-title">小说摘录正文</label>
+            <div class="inline-tools">
+              <button id="btnHighlight" class="chip-btn" type="button" title="选中文字后点击，用 ==...== 标出重点句">
+                <span class="dot-mark"></span>画重点
+              </button>
+              <button id="btnFade" class="chip-btn" type="button" title="选中上下文残句后点击，用 ~~...~~ 柔和淡化融入纸页">
+                <span class="dot-fade"></span>淡化残文
+              </button>
+              <button id="btnCleanText" class="chip-btn" type="button" title="整理多余空行并规范全角缩进">
+                整理排版
+              </button>
+              <button id="btnClearText" class="chip-btn chip-danger" type="button" title="清空当前正文">
+                清空
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="inputExcerpt"
+            class="excerpt-textarea"
+            rows="9"
+            placeholder="把喜欢的小说段落粘贴到这里……&#10;&#10;· 按 Tab 键自动缩进 2 格（Shift+Tab 取消缩进）&#10;· 选中金句点「画重点」(==文字==)，选中上下文点「淡化残文」(~~文字~~)"
+          ></textarea>
+
+          <div class="field-hint">
+            <span><kbd>Tab</kbd> 缩进 · <code>==重点==</code> · <code>~~淡化残文~~</code></span>
+            <span id="charCount">0 字</span>
+          </div>
+        </section>
+
+        <!-- 出处与书页信息（可选） -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">书页信息 <small class="muted-tag">全为选填，留空自动隐藏</small></span>
+          </div>
+
+          <div class="field-grid-2">
+            <div class="field">
+              <label for="inputBook">书名</label>
+              <input id="inputBook" type="text" placeholder="例如：三体 / 诡秘之主" maxlength="40" />
+            </div>
+            <div class="field">
+              <label for="inputAuthor">作者</label>
+              <input id="inputAuthor" type="text" placeholder="例如：刘慈欣" maxlength="30" />
+            </div>
+          </div>
+
+          <div class="field-grid-chapter">
+            <div class="field">
+              <label for="inputChapter">章节 / 卷名</label>
+              <input id="inputChapter" type="text" placeholder="例如：第七章 · 站台与旧信" maxlength="50" />
+            </div>
+            <div class="field">
+              <label for="inputPageNo">页码</label>
+              <input id="inputPageNo" type="text" placeholder="如 127" maxlength="8" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="inputContext">一句话语境小注 <span class="label-sub">避免读者不明所以</span></label>
+            <input id="inputContext" type="text" placeholder="选填，如：十年后重逢，他终于说出了当年没寄出的那句话" maxlength="90" />
+          </div>
+        </section>
+
+        <!-- 纸质书页风格 -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">纸张与书页形式</span>
+          </div>
+
+          <!-- 纸张色调 -->
+          <div class="control-block">
+            <span class="control-label">纸张质感</span>
+            <div class="theme-grid" id="themeSelector" role="radiogroup" aria-label="纸张主题">
+              <button type="button" class="theme-swatch active" data-theme="ivory">
+                <span class="swatch-preview swatch-ivory"></span>
+                <span>素笺米白</span>
+              </button>
+              <button type="button" class="theme-swatch" data-theme="vintage">
+                <span class="swatch-preview swatch-vintage"></span>
+                <span>宣纸泛黄</span>
+              </button>
+              <button type="button" class="theme-swatch" data-theme="celadon">
+                <span class="swatch-preview swatch-celadon"></span>
+                <span>月白青瓷</span>
+              </button>
+              <button type="button" class="theme-swatch" data-theme="night">
+                <span class="swatch-preview swatch-night"></span>
+                <span>夜读暖墨</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 书页版式 -->
+          <div class="control-block">
+            <span class="control-label">装帧版式</span>
+            <div class="segmented" id="layoutSelector">
+              <button type="button" class="seg-btn active" data-layout="book">实体书页</button>
+              <button type="button" class="seg-btn" data-layout="classic">素雅单页</button>
+              <button type="button" class="seg-btn" data-layout="folio">线框信笺</button>
+            </div>
+          </div>
+
+          <!-- 比例模式 -->
+          <div class="control-block">
+            <span class="control-label">单页适配方式</span>
+            <div class="segmented" id="ratioSelector">
+              <button type="button" class="seg-btn active" data-ratio="book-fit" title="固定 32 开书页比例，自动调整字号行距装进一页">单页智排</button>
+              <button type="button" class="seg-btn" data-ratio="3:4" title="固定 3:4 书页比例，自动适配装进一页">3:4 单页</button>
+              <button type="button" class="seg-btn" data-ratio="auto" title="固定字号，高度随字数延展">长图延展</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- 字体与细节 -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">排版细节</span>
+          </div>
+
+          <!-- 字体 -->
+          <div class="control-block">
+            <span class="control-label">书体选择</span>
+            <div class="segmented" id="fontSelector">
+              <button type="button" class="seg-btn active" data-font="song">典雅宋体</button>
+              <button type="button" class="seg-btn" data-font="kai">温润楷体</button>
+              <button type="button" class="seg-btn" data-font="fangsong">复古仿宋</button>
+            </div>
+          </div>
+
+          <!-- 划线样式 -->
+          <div class="control-block">
+            <span class="control-label">重点句样式</span>
+            <div class="segmented" id="markSelector">
+              <button type="button" class="seg-btn active" data-mark="marker">琥珀荧光</button>
+              <button type="button" class="seg-btn" data-mark="underline">朱砂底线</button>
+              <button type="button" class="seg-btn" data-mark="dots">传统着重</button>
+            </div>
+          </div>
+
+          <!-- 滑块微调 -->
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>基准字号 <small class="muted-tag">单页字多时自动微缩</small></span>
+              <output id="fontSizeVal">28px</output>
+            </div>
+            <input id="rangeFontSize" type="range" min="18" max="40" step="1" value="28" />
+          </div>
+
+          <div class="slider-row">
+            <div class="slider-label">
+              <span>基准行距</span>
+              <output id="lineHeightVal">1.90</output>
+            </div>
+            <input id="rangeLineHeight" type="range" min="1.50" max="2.30" step="0.05" value="1.90" />
+          </div>
+
+          <!-- 开关项 -->
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <span>实体书纸页叠边与桌面留白</span>
+              <input id="chkBookFrame" type="checkbox" checked />
+            </label>
+            <label class="toggle-item">
+              <span>印刷级左右两端对齐</span>
+              <input id="chkJustify" type="checkbox" checked />
+            </label>
+            <label class="toggle-item">
+              <span>残文首尾渐隐（模拟翻页视线聚焦）</span>
+              <input id="chkFadeGradient" type="checkbox" checked />
+            </label>
+            <label class="toggle-item">
+              <span>未缩进段落自动补两格缩进</span>
+              <input id="chkIndent" type="checkbox" checked />
+            </label>
+            <label class="toggle-item">
+              <span>显示顶部装饰引号</span>
+              <input id="chkQuoteMark" type="checkbox" />
+            </label>
+            <label class="toggle-item">
+              <span>显示右下角朱砂闲章</span>
+              <input id="chkSeal" type="checkbox" checked />
+            </label>
+          </div>
+
+          <div class="field seal-input-row" id="sealTextRow">
+            <label for="inputSealText">闲章文字（1~2字）</label>
+            <input id="inputSealText" type="text" value="拾句" maxlength="2" placeholder="拾句" />
+          </div>
+        </section>
+
+        <!-- 历史书摘 -->
+        <section class="panel-card">
+          <div class="panel-header">
+            <span class="panel-title">我的书摘记录</span>
+            <button id="btnSaveDraft" class="chip-btn" type="button">存入记录</button>
+          </div>
+          <div id="historyList" class="history-list">
+            <p class="history-empty">暂无保存的书摘，点右上角「存入记录」可随时留存</p>
+          </div>
+        </section>
+      </aside>
+
+      <!-- 右侧：实时高清书页预览台 -->
+      <section class="preview-pane" aria-label="实时预览">
+        <div class="preview-toolbar">
+          <div class="preview-meta">
+            <span id="exportDimensions">导出尺寸：1600 × 2260 px（2x 超清）</span>
+          </div>
+          <div class="preview-hint" id="fitStatusHint">
+            提示：可直接右键下方图片选「复制图像」，或按 Ctrl+S 保存
+          </div>
+        </div>
+
+        <div class="preview-stage">
+          <div class="canvas-frame">
+            <canvas id="previewCanvas" aria-label="小说书摘分享图预览"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

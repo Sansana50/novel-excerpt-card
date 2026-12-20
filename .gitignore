@@ -1,0 +1,12 @@
+# 系统与编辑器缓存
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.log
+
+# 临时文件
+*.tmp
+node_modules/
